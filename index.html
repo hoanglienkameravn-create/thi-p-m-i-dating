@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp mời đặc biệt dành cho Cục Zàng ❤️</title>
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        /* Nút bật tắt nhạc ở góc trên */
+        #musicBtn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #d6336c;
+            border: 2px solid #ff758c;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 35px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+            width: 420px;
+            z-index: 10;
+            border: 2px solid #fff0f3;
+        }
+        .badge {
+            display: inline-block;
+            background: #ffe3e3;
+            color: #d6336c;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #c9184a;
+            font-size: 23px;
+            margin: 0 0 12px 0;
+            line-height: 1.4;
+        }
+        p {
+            color: #495057;
+            font-size: 16px;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+        .warning-box {
+            background: #fff5f5;
+            border: 1px dashed #ff4d6d;
+            color: #c9184a;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        button.action-btn {
+            padding: 12px 26px;
+            font-size: 17px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758c);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+        #yesBtn:hover {
+            transform: scale(1.05);
+        }
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+        }
+    </style>
+</head>
+<body onclick="autoPlayMusic()">
+
+    <!-- Nhạc nền piano lãng mạn (Có thể thay link file .mp3 khác nếu muốn) -->
+    <audio id="bgMusic" loop>
+        <source src="https://pixabay.com" type="audio/mpeg">
+    </audio>
+
+    <!-- Nút điều khiển nhạc -->
+    <button id="musicBtn" onclick="toggleMusic(event)">🔇 Bật nhạc</button>
+
+    <div class="card" id="mainCard">
+        <div class="badge">💌 Thư mời từ Chú Niel gửi Cục Zàng</div>
+        <br>
+        <img id="cuteImg" src="https://giphy.com" alt="Cute Cat">
+        
+        <h1 id="question">Cục Zàng ơi! 17:30 tối thứ 3 này đi ăn uống soang chảnh & xem phim tình cảm nồng nhiệt với Chú Niel nhé? 🥂🎬</h1>
+        
+        <div class="warning-box" id="subText">
+            ⚠️ Lưu ý: Nếu bấm "Từ chối" sẽ bị phạt đi nhà nghỉ ngay lập tức! 😈
+        </div>
+        
+        <div class="btn-group">
+            <button class="action-btn" id="yesBtn" onclick="acceptLove()">Chốt kèo luôn! ❤️</button>
+            <button class="action-btn" id="noBtn" onmouseover="dodgeButton()" onclick="dodgeButton()">Từ chối 😝</button>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        let yesScale = 1;
+        let isMusicStarted = false;
+
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+
+        // Tự động phát nhạc ngay khi người dùng chạm vào bất kỳ đâu trên màn hình
+        function autoPlayMusic() {
+            if (!isMusicStarted) {
+                bgMusic.play().then(() => {
+                    isMusicStarted = true;
+                    musicBtn.innerHTML = "🎵 Đang phát nhạc";
+                }).catch(() => {});
+            }
+        }
+
+        // Bật / Tắt nhạc thủ công
+        function toggleMusic(event) {
+            event.stopPropagation();
+            if (bgMusic.paused) {
+                bgMusic.play();
+                isMusicStarted = true;
+                musicBtn.innerHTML = "🎵 Đang phát nhạc";
+            } else {
+                bgMusic.pause();
+                musicBtn.innerHTML = "🔇 Bật nhạc";
+            }
+        }
+
+        const messages = [
+            "Á à! Cục Zàng cố tình bấm Từ chối để được đi nhà nghỉ đúng không? 😏",
+            "Nút này không bấm được đâu, hay là muốn nhận hình phạt thật? 🔥",
+            "Chú Niel đã lên đồ soang chảnh rồi, đừng làm chú buồn mà 🥺",
+            "Bấm thêm lần nữa là Chú Niel qua chở thẳng đi nhà nghỉ luôn đấy nhé! 🛵💨",
+            "Hết đường thoát rồi Cục Zàng ơi, bấm nút hồng bên cạnh đi! 😂"
+        ];
+
+        function dodgeButton() {
+            autoPlayMusic();
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const subText = document.getElementById('subText');
+
+            subText.innerText = messages[noCount % messages.length];
+            subText.style.background = "#ffe3e3";
+            subText.style.fontWeight = "bold";
+            noCount++;
+
+            yesScale += 0.35;
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            noBtn.style.position = 'fixed';
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function acceptLove() {
+            autoPlayMusic();
+            confetti({
+                particleCount: 180,
+                spread: 90,
+                origin: { y: 0.6 }
+            });
+
+            const card = document.getElementById('mainCard');
+            card.innerHTML = `
+                <div class="badge">✨ Lịch hẹn chính thức ✨</div>
+                <br>
+                <img src="https://giphy.com" alt="Happy Cat">
+                <h1>Chốt đơn thành công! 🥂❤️</h1>
+                <p style="font-size: 16px; color: #333; background: #fff0f3; padding: 15px; border-radius: 15px;">
+                    Cục Zàng chuẩn bị đồ thật xinh đẹp nhé!<br><br>
+                    ⏰ <b>Thời gian:</b> 17:30 tối thứ 3<br>
+                    ✨ <b>Lịch trình:</b> Ăn tối soang chảnh & xem phim tình cảm nồng nhiệt cùng <b>Chú Niel</b>! 🔥
+                </p>
+            `;
+        }
+    </script>
+</body>
+</html>
