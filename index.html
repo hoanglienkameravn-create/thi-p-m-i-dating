@@ -1,235 +1,284 @@
-<!DOCTYPE html>
-<html lang="vi">
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thiệp mời đặc biệt dành cho Cục Zàng ❤️</title>
-    <script src="https://jsdelivr.net"></script>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow: hidden;
-            text-align: center;
-        }
-        /* Nút bật tắt nhạc ở góc trên */
-        #musicBtn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(255, 255, 255, 0.9);
-            color: #d6336c;
-            border: 2px solid #ff758c;
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            z-index: 100;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .card {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 30px 35px;
-            border-radius: 25px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-            max-width: 90%;
-            width: 420px;
-            z-index: 10;
-            border: 2px solid #fff0f3;
-        }
-        .badge {
-            display: inline-block;
-            background: #ffe3e3;
-            color: #d6336c;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 12px;
-        }
-        img {
-            width: 180px;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 20px;
-            margin-bottom: 15px;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #c9184a;
-            font-size: 23px;
-            margin: 0 0 12px 0;
-            line-height: 1.4;
-        }
-        p {
-            color: #495057;
-            font-size: 16px;
-            margin-bottom: 22px;
-            line-height: 1.5;
-        }
-        .warning-box {
-            background: #fff5f5;
-            border: 1px dashed #ff4d6d;
-            color: #c9184a;
-            padding: 10px;
-            border-radius: 12px;
-            font-size: 14px;
-            margin-bottom: 20px;
-            font-weight: 500;
-        }
-        .btn-group {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-        button.action-btn {
-            padding: 12px 26px;
-            font-size: 17px;
-            font-weight: bold;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        #yesBtn {
-            background: linear-gradient(45deg, #ff4d6d, #ff758c);
-            color: white;
-            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
-        }
-        #yesBtn:hover {
-            transform: scale(1.05);
-        }
-        #noBtn {
-            background-color: #adb5bd;
-            color: white;
-        }
-    </style>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2299.77">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Courier; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Courier; -webkit-text-stroke: #000000; min-height: 17.0px}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Arial; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
 </head>
-<body onclick="autoPlayMusic()">
-
-    <!-- Nhạc nền piano lãng mạn (Có thể thay link file .mp3 khác nếu muốn) -->
-    <audio id="bgMusic" loop>
-        <source src="https://pixabay.com" type="audio/mpeg">
-    </audio>
-
-    <!-- Nút điều khiển nhạc -->
-    <button id="musicBtn" onclick="toggleMusic(event)">🔇 Bật nhạc</button>
-
-    <div class="card" id="mainCard">
-        <div class="badge">💌 Thư mời từ Chú Niel gửi Cục Zàng</div>
-        <br>
-        <img id="cuteImg" src="https://giphy.com" alt="Cute Cat">
-        
-        <h1 id="question">Cục Zàng ơi! 17:30 tối thứ 3 này đi ăn uống soang chảnh & xem phim tình cảm nồng nhiệt với Chú Niel nhé? 🥂🎬</h1>
-        
-        <div class="warning-box" id="subText">
-            ⚠️ Lưu ý: Nếu bấm "Từ chối" sẽ bị phạt đi nhà nghỉ ngay lập tức! 😈
-        </div>
-        
-        <div class="btn-group">
-            <button class="action-btn" id="yesBtn" onclick="acceptLove()">Chốt kèo luôn! ❤️</button>
-            <button class="action-btn" id="noBtn" onmouseover="dodgeButton()" onclick="dodgeButton()">Từ chối 😝</button>
-        </div>
-    </div>
-
-    <script>
-        let noCount = 0;
-        let yesScale = 1;
-        let isMusicStarted = false;
-
-        const bgMusic = document.getElementById('bgMusic');
-        const musicBtn = document.getElementById('musicBtn');
-
-        // Tự động phát nhạc ngay khi người dùng chạm vào bất kỳ đâu trên màn hình
-        function autoPlayMusic() {
-            if (!isMusicStarted) {
-                bgMusic.play().then(() => {
-                    isMusicStarted = true;
-                    musicBtn.innerHTML = "🎵 Đang phát nhạc";
-                }).catch(() => {});
-            }
-        }
-
-        // Bật / Tắt nhạc thủ công
-        function toggleMusic(event) {
-            event.stopPropagation();
-            if (bgMusic.paused) {
-                bgMusic.play();
-                isMusicStarted = true;
-                musicBtn.innerHTML = "🎵 Đang phát nhạc";
-            } else {
-                bgMusic.pause();
-                musicBtn.innerHTML = "🔇 Bật nhạc";
-            }
-        }
-
-        const messages = [
-            "Á à! Cục Zàng cố tình bấm Từ chối để được đi nhà nghỉ đúng không? 😏",
-            "Nút này không bấm được đâu, hay là muốn nhận hình phạt thật? 🔥",
-            "Chú Niel đã lên đồ soang chảnh rồi, đừng làm chú buồn mà 🥺",
-            "Bấm thêm lần nữa là Chú Niel qua chở thẳng đi nhà nghỉ luôn đấy nhé! 🛵💨",
-            "Hết đường thoát rồi Cục Zàng ơi, bấm nút hồng bên cạnh đi! 😂"
-        ];
-
-        function dodgeButton() {
-            autoPlayMusic();
-            const noBtn = document.getElementById('noBtn');
-            const yesBtn = document.getElementById('yesBtn');
-            const subText = document.getElementById('subText');
-
-            subText.innerText = messages[noCount % messages.length];
-            subText.style.background = "#ffe3e3";
-            subText.style.fontWeight = "bold";
-            noCount++;
-
-            yesScale += 0.35;
-            yesBtn.style.transform = `scale(${yesScale})`;
-
-            noBtn.style.position = 'fixed';
-            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
-            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
-            
-            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
-            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
-
-            noBtn.style.left = randomX + 'px';
-            noBtn.style.top = randomY + 'px';
-        }
-
-        function acceptLove() {
-            autoPlayMusic();
-            confetti({
-                particleCount: 180,
-                spread: 90,
-                origin: { y: 0.6 }
-            });
-
-            const card = document.getElementById('mainCard');
-            card.innerHTML = `
-                <div class="badge">✨ Lịch hẹn chính thức ✨</div>
-                <br>
-                <img src="https://giphy.com" alt="Happy Cat">
-                <h1>Chốt đơn thành công! 🥂❤️</h1>
-                <p style="font-size: 16px; color: #333; background: #fff0f3; padding: 15px; border-radius: 15px;">
-                    Cục Zàng chuẩn bị đồ thật xinh đẹp nhé!<br><br>
-                    ⏰ <b>Thời gian:</b> 17:30 tối thứ 3<br>
-                    ✨ <b>Lịch trình:</b> Ăn tối soang chảnh & xem phim tình cảm nồng nhiệt cùng <b>Chú Niel</b>! 🔥
-                </p>
-            `;
-        }
-    </script>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="vi"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;Thiệp Mời Dating Gửi Cục Zàng ❤️&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;link href="https://googleapis.com" rel="stylesheet"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>* {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-sizing: border-box;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin:<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-family: 'Quicksand', sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>min-height: 100vh;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>justify-content: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #4a2c2a;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.card {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.92);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(10px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 25px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 35px 25px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>max-width: 450px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text-align: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 15px 35px rgba(255, 105, 135, 0.3);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 2px solid #fff;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>z-index: 10;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>animation: fadeIn 1s ease;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes fadeIn {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateY(20px); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateY(0); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.title {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-family: 'Dancing Script', cursive;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-size: 2.6rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #e63946;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-bottom: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.subtitle {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-size: 1.1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-weight: 700;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #d62828;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.details {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: #fff0f3;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 15px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-bottom: 25px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text-align: left;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 1px dashed #ff758f;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>line-height: 1.7;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-size: 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.details p {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-bottom: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.details p:last-child {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-bottom: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.details span {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-weight: 700;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #c9184a;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.btn-group {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>justify-content: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gap: 15px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-top: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>min-height: 55px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>button {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 12px 26px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-size: 1.05rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-family: 'Quicksand', sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-weight: 700;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 50px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: transform 0.2s, box-shadow 0.2s;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#btn-yes {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: linear-gradient(45deg, #ff4d6d, #ff758f);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#btn-yes:hover {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: scale(1.08);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#btn-no {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: #e9ecef;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #495057;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>z-index: 999;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Màn hình chúc mừng */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#success-screen {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes popIn {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>0% { transform: scale(0.5); opacity: 0; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>100% { transform: scale(1); opacity: 1; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#success-screen img {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 220px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 15px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin: 15px 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 8px 20px rgba(0,0,0,0.15);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Nút bật/tắt nhạc góc trên */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#music-toggle {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: fixed;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>top: 15px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>right: 15px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.85);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 1px solid #ff758f;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #e63946;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 8px 14px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-size: 0.85rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>z-index: 1000;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 3px 10px rgba(0,0,0,0.1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Nhạc nền lãng mạn (Tự phát khi mở hoặc khi chạm vào màn hình) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;audio id="bg-music" loop autoplay&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;source src="https://pixabay.com" type="audio/mpeg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/audio&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button id="music-toggle" onclick="toggleMusic()"&gt;🎵 Nhạc: Đang bật&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Nội dung thiệp chính --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="card" id="invite-card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="title"&gt;Thiệp Mời Hẹn Hò&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="subtitle"&gt;Gửi Cục Zàng của Chú Niel ✨&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="details"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p&gt;💌 &lt;span&gt;Người gửi:&lt;/span&gt; Chú Niel đẹp trai&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p&gt;💖 &lt;span&gt;Người nhận:&lt;/span&gt; Cục Zàng&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p&gt;🍷 &lt;span&gt;Vibe dating:&lt;/span&gt; Ăn tối soang chảnh và xem phim tình cảm nồng nhiệt&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p&gt;⏰ &lt;span&gt;Thời gian:&lt;/span&gt; 19:30 tối Thứ 3&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p style="margin-bottom: 18px; font-weight: 600;"&gt;Cục Zàng có đồng ý đi hẹn hò với Chú Niel không nè?&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="btn-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button id="btn-yes" onclick="acceptDate()"&gt;Đồng ý 💖&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button id="btn-no"&gt;Từ chối 🙈&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Màn hình chúc mừng khi bấm Đồng ý --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="card" id="success-screen"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="title"&gt;Chúc Mừng Thành Công! 🎉&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p style="font-size: 1.1rem; font-weight: 600; color: #c9184a;"&gt;Cục Zàng đã chốt kèo thành công với Chú Niel!&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Ảnh GIF chúc mừng dễ thương --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;img src="https://giphy.com" alt="Chúc mừng thành công"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p style="line-height: 1.6; font-size: 0.95rem;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Lên đồ thật xinh đẹp nhé! Đúng &lt;strong&gt;19:30 tối Thứ 3&lt;/strong&gt; Chú Niel sẽ qua đón Cục Zàng đi ăn tối soang chảnh &amp; xem phim tình cảm nồng nhiệt! ❤️</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const bgMusic = document.getElementById('bg-music');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const musicBtn = document.getElementById('music-toggle');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const btnNo = document.getElementById('btn-no');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let isPlaying = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let escapeCount = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const maxEscapes = 4; // Số lần nút Từ chối bỏ chạy</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Xử lý tự động phát nhạc khi người dùng mở trang hoặc chạm bất kỳ đâu</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>window.addEventListener('load', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>bgMusic.play().then(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>isPlaying = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>musicBtn.innerText = "🎵 Nhạc: Đang bật";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}).catch(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>isPlaying = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>musicBtn.innerText = "🔇 Bấm bật nhạc";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.body.addEventListener('click', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!isPlaying &amp;&amp; bgMusic.paused) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>bgMusic.play().then(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>isPlaying = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>musicBtn.innerText = "🎵 Nhạc: Đang bật";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}).catch(() =&gt; {});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}, { once: true });</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function toggleMusic() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (bgMusic.paused) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>bgMusic.play();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>isPlaying = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>musicBtn.innerText = "🎵 Nhạc: Đang bật";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>bgMusic.pause();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>isPlaying = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>musicBtn.innerText = "🔇 Nhạc: Đang tắt";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Xử lý nút Từ chối bỏ chạy 4 lần</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function moveButton() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (escapeCount &lt; maxEscapes) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>escapeCount++;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btnNo.style.position = 'fixed';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Tính toán vị trí ngẫu nhiên an toàn trong khung hình</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const maxX = window.innerWidth - btnNo.offsetWidth - 20;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const maxY = window.innerHeight - btnNo.offsetHeight - 20;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const randomX = Math.max(15, Math.floor(Math.random() * maxX));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const randomY = Math.max(15, Math.floor(Math.random() * maxY));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btnNo.style.left = randomX + 'px';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>btnNo.style.top = randomY + 'px';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Sau 4 lần chạy, hiện thông báo cảnh báo</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>alert("Cảnh báo: Nếu từ chối bạn sẽ được đi nhà nghỉ với Chú Niel! 😜");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Kích hoạt bỏ chạy cả khi di chuột (trên máy tính) và khi chạm/bấm (trên điện thoại)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>btnNo.addEventListener('mouseover', () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (escapeCount &lt; maxEscapes) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>moveButton();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>btnNo.addEventListener('click', (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>e.preventDefault();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>moveButton();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Xử lý khi bấm Đồng ý</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function acceptDate() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('invite-card').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('success-screen').style.display = 'block';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>btnNo.style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (bgMusic.paused) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>bgMusic.play();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>musicBtn.innerText = "🎵 Nhạc: Đang bật";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+<p class="p3"><span class="s1"></span><br></p>
 </body>
 </html>
